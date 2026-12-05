@@ -1,6 +1,6 @@
 # Crozzy Words
 
-Tetris de palabras en HTML5 (interfaz en español). Se juega con palabras en español, inglés, francés o portugués (A1–B2). Sin compilador ni dependencias:
+Juego roguelite de palabras en HTML5 (interfaz en español). Se juega con palabras en español, inglés, francés o portugués (A1–B2). Sin compilador ni dependencias:
 módulos ES nativos. Para probarlo en local: `python3 -m http.server` y abrir `index.html`.
 
 ## Estructura

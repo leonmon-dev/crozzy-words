@@ -21,6 +21,7 @@ import { makePiece, rollSpecial } from './pieces.js';
 import { colStack, settle, removeRows, removeCells } from './board.js';
 import { rangeCols, swipeCells } from './selection.js';
 import * as game from './game.js';
+import { shieldOn } from './shield.js';
 
 initTheme();
 loadMode(); loadLang(); loadBest();
@@ -66,8 +67,8 @@ if (document.fonts && document.fonts.load) {
   document.fonts.load('700 20px Fredoka').then(() => drawNext()).catch(() => {});
 }
 
-// Ganchos para pruebas automáticas (no se usan en el juego).
-window.__tx = {
+// Ganchos para pruebas automáticas (no se usan en el juego). Con el blindaje activo no se exponen.
+if (!shieldOn) window.__tx = {
   S,
   get grid() { return S.grid; }, set grid(g) { S.grid = g; },
   get state() { return S.state; }, get mode() { return S.mode; },

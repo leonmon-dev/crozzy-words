@@ -1,0 +1,11 @@
+{
+  "name": "crozzy-words",
+  "version": "1.2.0",
+  "private": true,
+  "description": "Crozzy Words: juego roguelite de palabras en HTML5",
+  "type": "module",
+  "scripts": {
+    "shield": "node scripts/apply-env.mjs",
+    "build": "node scripts/apply-env.mjs"
+  }
+}

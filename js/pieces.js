@@ -1,4 +1,4 @@
-// Fichas (tetrominós con una letra por cubo): creación, colisiones y giro.
+// Fichas (piezas de cuatro cubos con una letra por cubo): creación, colisiones y giro.
 import { COLS, ROWS, MODES, SPECIALS } from './config.js';
 import { S } from './state.js';
 import { genLetters, wchoice } from './letters.js';

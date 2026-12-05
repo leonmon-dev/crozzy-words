@@ -1,0 +1,60 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "buildCommand": "node scripts/apply-env.mjs",
+  "outputDirectory": ".",
+  "routes": [
+    {
+      "src": "/(robots\\.txt|sitemap[^/]*\\.xml|humans\\.txt|ads\\.txt|security\\.txt|\\.well-known/.*)",
+      "status": 404
+    },
+    {
+      "src": "/(scripts/.*|package\\.json|vercel\\.json|README\\.md|\\.env.*|\\.git.*)",
+      "status": 404
+    },
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": "(?i).*(googlebot|bingbot|baiduspider|yandex|duckduckbot|slurp|facebookexternalhit|semrush|ahrefs|mj12bot|dotbot|petalbot|bytespider|gptbot|ccbot|claudebot|anthropic-ai|perplexitybot|amazonbot|applebot|crawler|spider|scrapy|curl|wget|python-requests|python-urllib|aiohttp|httpx|httpie|libwww|okhttp|axios|node-fetch|go-http-client|java/|headlesschrome|phantomjs|selenium|puppeteer|playwright|httrack|webcopier|offline explorer).*"
+        }
+      ],
+      "status": 403
+    },
+    {
+      "src": "/(.*)",
+      "missing": [
+        {
+          "type": "header",
+          "key": "user-agent"
+        }
+      ],
+      "status": 403
+    },
+    {
+      "src": "/(js|css|data)/.*",
+      "missing": [
+        {
+          "type": "header",
+          "key": "sec-fetch-site",
+          "value": "same-origin"
+        }
+      ],
+      "status": 403
+    },
+    {
+      "src": "/(.*)",
+      "continue": true,
+      "headers": {
+        "X-Robots-Tag": "noindex, nofollow, noarchive, nosnippet, noimageindex",
+        "Referrer-Policy": "no-referrer",
+        "X-Content-Type-Options": "nosniff",
+        "X-Frame-Options": "SAMEORIGIN"
+      }
+    },
+    {
+      "handle": "filesystem"
+    }
+  ]
+}

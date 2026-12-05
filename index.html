@@ -5,13 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#0d1020">
 <title>Crozzy Words</title>
+<!--shield:begin-->
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet, noimageindex, notranslate">
+<meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<script type="module" src="js/shield.js"></script>
+<!--shield:end-->
 <script>
-/* 1) Migra los datos guardados con el nombre anterior (tetrixionary.*) a crozzy.*, sin pisar datos nuevos.
-   2) Aplica el tema y la letra guardados antes de pintar, para que no parpadee. */
-try{var L=localStorage,o='tetrixionary.',n='crozzy.',ks=[],i,k;
-for(i=0;i<L.length;i++){k=L.key(i);if(k&&k.indexOf(o)===0)ks.push(k);}
-ks.forEach(function(k){var nk=n+k.slice(o.length);if(L.getItem(nk)===null)L.setItem(nk,L.getItem(k));L.removeItem(k);});
-var h=document.documentElement,t=L.getItem('crozzy.theme'),f=L.getItem('crozzy.font');
+/* Aplica el tema y la letra guardados antes de pintar, para que no parpadee. */
+try{var L=localStorage,h=document.documentElement,t=L.getItem('crozzy.theme'),f=L.getItem('crozzy.font');
 if(t)h.setAttribute('data-theme',t);if(f)h.setAttribute('data-font',f);}catch(e){}
 </script>
 <link rel="preconnect" href="https://fonts.googleapis.com">

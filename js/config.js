@@ -35,7 +35,7 @@ export const PROFANITY_PENALTY = 10000;
 export const PROFANITY_LIMIT = 3;
 
 // Prefijo de las claves de localStorage.
-export const STORAGE_PREFIX = 'crozzy';   // los datos de la versión «Tetrixionary» se migran en index.html
+export const STORAGE_PREFIX = 'crozzy';
 
 
 // Modos de juego.

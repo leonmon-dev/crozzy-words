@@ -74,7 +74,7 @@ export function homeHTML() {
     ? '<button class="primary menubtn" data-act="continue">Continuar<small>' + MODES[sv.mode].label + ' · ' + sv.score + ' pts · ' +
       '<span class="flagbox sm">' + FLAGS[sv.lang] + '</span> ' + LANGS[sv.lang].label + '</small></button>'
     : '';
-  return '<div class="titlerow"><div><p class="kicker">Tetris de palabras · A1–B2</p>' +
+  return '<div class="titlerow"><div><p class="kicker">Juego roguelite de palabras · A1–B2</p>' +
     '<h2>Crozzy Words</h2></div>' + coins(profile.totalCoins) + '</div>' +
     '<div class="body"><button class="langnow" data-act="settings" aria-label="Idioma de las palabras: ' + LANGS[S.lang].label + '. Cambiar en Configuración">' +
     '<small>Palabras en</small>' + langChip(S.lang) + '<span class="chev">›</span></button></div>' +
