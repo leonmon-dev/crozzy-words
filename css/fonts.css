@@ -1,0 +1,22 @@
+/* Familias de letra. Se elige con <html data-font="...">.
+   --display: títulos, números y botones · --body: textos · --tile-font / --tile-weight: letras de las fichas (canvas).
+   Para añadir una fuente: copia un bloque, cambia el nombre y añádela a FONTS en js/theme.js. */
+:root:not([data-font]),
+[data-font="redonda"] {
+  --display: "Fredoka", "Arial Rounded MT Bold", ui-rounded, system-ui, sans-serif;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --tile-font: "Fredoka", "Arial Rounded MT Bold", ui-rounded, system-ui, sans-serif;
+  --tile-weight: 700;
+}
+[data-font="sistema"] {
+  --display: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --tile-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --tile-weight: 800;
+}
+[data-font="serif"] {
+  --display: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+  --body: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+  --tile-font: Georgia, "Iowan Old Style", "Palatino Linotype", "Times New Roman", serif;
+  --tile-weight: 700;
+}

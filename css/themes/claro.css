@@ -1,0 +1,55 @@
+/* Tema «Claro»: papel azulado con fichas de madera clara. Los acentos son más oscuros que en Noche
+   para que el texto siga teniendo buen contraste sobre fondo claro. */
+[data-theme="claro"] {
+  color-scheme: light;
+  --ink: #eef1fb;
+  --board: #e1e6f6;
+  --line: #c3cbe6;
+  --panel: #ffffff;
+  --panel-down: #dfe5f7;
+  --text: #171c3a;
+  --muted: #5a6494;
+  --rules-text: #2a3158;
+  --hint: #3a4378;
+
+  --tile: #2b3463;
+  --tile-ink: #ffffff;
+  --vowel: #c2620a;
+  --vowel-ink: #ffffff;
+
+  --signal: #0a9b7c;
+  --signal-bg: rgba(10, 155, 124, .1);
+  --signal-line: rgba(10, 155, 124, .55);
+  --alert: #d9334f;
+  --alert-bg: rgba(217, 51, 79, .08);
+  --alert-line: rgba(217, 51, 79, .55);
+  --gold: #a56a00;
+  --gold-line: rgba(165, 106, 0, .5);
+  --gold-edge: #6e4400;
+  --medium: #4a5fd6;
+  --on-signal: #ffffff;
+  --on-medium: #ffffff;
+  --on-gold: #ffffff;
+
+  --heart-off: #cfd5ec;
+  --overlay: rgba(238, 241, 251, .86);
+  --shadow: 0 14px 30px rgba(40, 50, 110, .18);
+  --shadow-card: 0 16px 40px rgba(40, 50, 110, .28);
+
+  --key-bg: #ffffff;
+  --key-bg-down: #e3e8f8;
+  --key-edge: #aeb8d8;
+
+  --cv-board: #f7f9ff;
+  --cv-grid: #4a5fd6;
+  --cv-flash: #ffd25a;
+  --tile-c-top: #ffffff; --tile-c-bot: #e6ebf8; --tile-c-edge: #aab4d6; --tile-c-ink: #1a2142;
+  --tile-v-top: #ffd27a; --tile-v-bot: #ffa240; --tile-v-edge: #b9611a; --tile-v-ink: #4a2200;
+
+  /* Cubos de color (canvas) y escudo */
+  --fx-blue-top: #7cc0ff; --fx-blue-bot: #2f7fe0; --fx-blue-edge: #1a4c94; --fx-blue-ink: #ffffff;
+  --fx-red-top: #ff8f8f; --fx-red-bot: #e23d4f; --fx-red-edge: #8c1d2b; --fx-red-ink: #ffffff;
+  --fx-green-top: #86f2a6; --fx-green-bot: #22b35d; --fx-green-edge: #136a37; --fx-green-ink: #06301a;
+  --shield: #2f7fe0;
+  --shield-off: transparent;
+}

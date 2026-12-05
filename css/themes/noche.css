@@ -1,0 +1,58 @@
+/* Tema «Noche»: tinta azul oscura con fichas tipo Scrabble. Es el tema por defecto.
+   Todos los colores del juego (HTML y canvas) salen de estas variables. Usa siempre #rrggbb en los
+   tokens que lee el canvas (los que empiezan por --cv, --tile-*, y los colores de acento). */
+:root:not([data-theme]),
+[data-theme="noche"] {
+  color-scheme: dark;
+  --ink: #0d1020;          /* fondo de la página */
+  --board: #141933;        /* fondo de tablero y cajas */
+  --line: #252c52;         /* bordes */
+  --panel: #1a2042;        /* tarjetas y barras */
+  --panel-down: #252d5c;
+  --text: #eef1ff;
+  --muted: #8b95c4;
+  --rules-text: #d6dbf6;
+  --hint: #c6cdf0;
+
+  --tile: #e8eefc;         /* insignias y partículas de consonante */
+  --tile-ink: #1a2142;
+  --vowel: #ffb347;
+  --vowel-ink: #4a2200;
+
+  --signal: #4de8c2;       /* acierto / acción principal */
+  --signal-bg: rgba(77, 232, 194, .08);
+  --signal-line: rgba(77, 232, 194, .6);
+  --alert: #ff5c7a;        /* error / vidas */
+  --alert-bg: rgba(255, 92, 122, .08);
+  --alert-line: rgba(255, 92, 122, .6);
+  --gold: #ffd166;         /* palabra en curso / puntos */
+  --gold-line: rgba(255, 209, 102, .5);
+  --gold-edge: #b88a1e;
+  --medium: #8ea2ff;       /* modo Medio */
+  --on-signal: #06241d;
+  --on-medium: #0f1648;
+  --on-gold: #3a2800;
+
+  --heart-off: #2c3466;
+  --overlay: rgba(13, 16, 32, .84);
+  --shadow: 0 18px 40px rgba(0, 0, 0, .35);
+  --shadow-card: 0 20px 50px rgba(0, 0, 0, .5);
+
+  --key-bg: #222a56;       /* botones de la cruz */
+  --key-bg-down: #2e3868;
+  --key-edge: #0a0d1e;
+
+  /* Canvas */
+  --cv-board: #141933;
+  --cv-grid: #788ce6;
+  --cv-flash: #ffeca0;
+  --tile-c-top: #fbfdff; --tile-c-bot: #d3ddf3; --tile-c-edge: #8f9cc4; --tile-c-ink: #1a2142;
+  --tile-v-top: #ffd27a; --tile-v-bot: #ffa240; --tile-v-edge: #b9611a; --tile-v-ink: #4a2200;
+
+  /* Cubos de color (canvas) y escudo */
+  --fx-blue-top: #7cc0ff; --fx-blue-bot: #2f7fe0; --fx-blue-edge: #1a4c94; --fx-blue-ink: #ffffff;
+  --fx-red-top: #ff8f8f; --fx-red-bot: #e23d4f; --fx-red-edge: #8c1d2b; --fx-red-ink: #ffffff;
+  --fx-green-top: #86f2a6; --fx-green-bot: #22b35d; --fx-green-edge: #136a37; --fx-green-ink: #06301a;
+  --shield: #5aa8ff;
+  --shield-off: transparent;
+}

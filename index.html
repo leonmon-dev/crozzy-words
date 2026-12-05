@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="noche" data-font="redonda">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0d1020">
+<title>Crozzy Words</title>
+<script>
+/* 1) Migra los datos guardados con el nombre anterior (tetrixionary.*) a crozzy.*, sin pisar datos nuevos.
+   2) Aplica el tema y la letra guardados antes de pintar, para que no parpadee. */
+try{var L=localStorage,o='tetrixionary.',n='crozzy.',ks=[],i,k;
+for(i=0;i<L.length;i++){k=L.key(i);if(k&&k.indexOf(o)===0)ks.push(k);}
+ks.forEach(function(k){var nk=n+k.slice(o.length);if(L.getItem(nk)===null)L.setItem(nk,L.getItem(k));L.removeItem(k);});
+var h=document.documentElement,t=L.getItem('crozzy.theme'),f=L.getItem('crozzy.font');
+if(t)h.setAttribute('data-theme',t);if(f)h.setAttribute('data-font',f);}catch(e){}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/themes/noche.css">
+<link rel="stylesheet" href="css/themes/claro.css">
+<link rel="stylesheet" href="css/base.css">
+</head>
+<body>
+<div id="app">
+  <header id="top">
+    <h1>CRO<span>ZZ</span>Y WORDS</h1>
+    <div id="lives" role="img" aria-label="Vidas: 5 de 5"></div>
+    <button id="btnPause" aria-label="Pausa">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5h3.5v15H7zM13.5 4.5H17v15h-3.5z" fill="currentColor"/></svg>
+    </button>
+  </header>
+
+  <section id="stats" aria-label="Estadísticas">
+    <div class="stat"><small>PUNTOS</small><b id="score">0</b></div>
+    <div class="stat"><small>NIVEL</small><b id="level">1</b></div>
+    <div class="stat"><small>PALABRAS</small><b id="words">0</b></div>
+    <div class="stat"><small>RÉCORD</small><b id="best">0</b></div>
+    <div class="next"><small>SIGUE</small><canvas id="next" aria-label="Siguiente ficha"></canvas></div>
+  </section>
+
+  <div id="wordbar" class="idle" role="status" aria-live="polite"><span id="wordText"></span></div>
+
+  <div id="boardWrap">
+    <canvas id="board" aria-label="Tablero de 12 por 12"></canvas>
+    <div id="overlay"><div class="card" id="card"></div></div>
+  </div>
+
+  <nav id="pad" aria-label="Controles de la ficha">
+    <div class="dpad" role="group" aria-label="Mover y girar la ficha">
+      <button class="key k-hold" data-act="hold" aria-label="Guardar la ficha (Bolsillo Táctico)" hidden>
+        <canvas id="holdCv" aria-hidden="true"></canvas><small>GUARDAR</small>
+      </button>
+      <button class="key k-up" data-act="rotate" aria-label="Girar la ficha">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12a7 7 0 1 1-2.05-4.95" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M19.5 3.5v5h-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+      <button class="key k-left" data-act="left" aria-label="Mover a la izquierda">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.5 5 7.5 12l8 7z" fill="currentColor"/></svg>
+      </button>
+      <button class="key k-down" data-act="down" aria-label="Bajar una fila">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8.5 12 17l7-8.5z" fill="currentColor"/></svg>
+      </button>
+      <button class="key k-right" data-act="right" aria-label="Mover a la derecha">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 5l8 7-8 7z" fill="currentColor"/></svg>
+      </button>
+    </div>
+    <button class="drop" data-act="drop" aria-label="Dejar caer la ficha">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4.5l6 6 6-6M6 11l6 6 6-6M6 20.5h12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Caer
+    </button>
+  </nav>
+</div>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>
