@@ -63,8 +63,10 @@ const shieldRoutes = [
   { src: '/(.*)', has: [{ type: 'header', key: 'user-agent', value: `(?i).*(${UA}).*` }], status: 403 },
   // Peticiones sin User-Agent.
   { src: '/(.*)', missing: [{ type: 'header', key: 'user-agent' }], status: 403 },
-  // Código, estilos y datos: solo se sirven a la propia página (no por navegación directa ni curl).
-  { src: '/(js|css|data)/.*', missing: [{ type: 'header', key: 'sec-fetch-site', value: 'same-origin' }], status: 403 },
+  // Código, estilos y datos: solo se sirven a la propia página. Se bloquea la navegación directa («none»),
+  // las peticiones de otros sitios y los clientes que no envían Sec-Fetch-Site (curl, scripts).
+  { src: '/(js|css|data)/.*', has: [{ type: 'header', key: 'sec-fetch-site', value: '(none|cross-site|same-site)' }], status: 403 },
+  { src: '/(js|css|data)/.*', missing: [{ type: 'header', key: 'sec-fetch-site' }], status: 403 },
   // Cabeceras para todas las respuestas.
   { src: '/(.*)', continue: true, headers: {
     'X-Robots-Tag': 'noindex, nofollow, noarchive, nosnippet, noimageindex',

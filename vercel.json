@@ -34,11 +34,21 @@
     },
     {
       "src": "/(js|css|data)/.*",
-      "missing": [
+      "has": [
         {
           "type": "header",
           "key": "sec-fetch-site",
-          "value": "same-origin"
+          "value": "(none|cross-site|same-site)"
+        }
+      ],
+      "status": 403
+    },
+    {
+      "src": "/(js|css|data)/.*",
+      "missing": [
+        {
+          "type": "header",
+          "key": "sec-fetch-site"
         }
       ],
       "status": 403
